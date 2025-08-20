@@ -1,0 +1,28 @@
+[project]
+name = "nickyspatial-api"
+version = "0.1.0"
+description = "API for performing geo-spatial analysis using the nickyspatial library"
+readme = "README.md"
+authors = [
+    {name = "Elouann Lucas", email = "elucas56@protonmail.com"}
+]
+license = {text = "MIT"}
+classifiers = [
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: GIS",
+]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi[standard]>=0.115.13",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "python-multipart>=0.0.5",
+    "numpy>=1.21.0",
+    "geopandas>=0.10.0",
+    "nickyspatial>=1.0.0",
+]
