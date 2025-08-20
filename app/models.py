@@ -12,8 +12,12 @@ class ClassificationRules(BaseModel):
     result_field: Optional[str] = "classification"
 
 class SlicParameters(BaseModel):
-    scale: int = 40
-    compactness: float = 1.0
+    scale: int = 20
+    compactness: float = 0.5
+
+class SegmentationRequestBody(BaseModel):
+    slic_params: SlicParameters
+    segmentation_name: str = "Base_Segmentation"
 
 class SessionResponse(BaseModel):
     message: str

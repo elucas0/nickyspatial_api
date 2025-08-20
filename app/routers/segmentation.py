@@ -2,7 +2,7 @@ import shutil
 from fastapi import APIRouter, File, UploadFile, HTTPException, Depends
 from fastapi.responses import JSONResponse
 
-from app.models import SlicParameters, SessionResponse, SegmentationResponse
+from app.models import SegmentationRequestBody, SlicParameters, SessionResponse, SegmentationResponse
 from app.services.session_manager import session_manager
 from app.services.nickyspatial_service import NickySpatialService
 from app.utils.cleanup import clean_session_dir
@@ -54,8 +54,7 @@ async def load_raster_endpoint(file: UploadFile = File(...)):
 @router.post("/process/segmentation/{session_id}", response_model=SegmentationResponse)
 async def process_segmentation(
     session_id: str,
-    slic_params: SlicParameters = Depends(SlicParameters),
-    segmentation_name: str = "Base_Segmentation"
+    request_body: SegmentationRequestBody
 ):
     """
     Performs SLIC segmentation on the raster loaded in the specified session.
@@ -69,8 +68,8 @@ async def process_segmentation(
             transform=session_data["transform"],
             crs=session_data["crs"],
             manager=session_data["manager"],
-            slic_params=slic_params,
-            segmentation_name=segmentation_name,
+            slic_params=request_body.slic_params,
+            segmentation_name=request_body.segmentation_name,
             session_dir=session_data["session_dir"],
             session_id=session_id
         )
