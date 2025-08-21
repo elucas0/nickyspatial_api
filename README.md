@@ -1,6 +1,6 @@
 # nickyspatial_api
 
-Backend API for the [nickyspatial](https://github.com/yourusername/nickyspatial) project, a remote sensing analysis tool. This API leverages FastAPI to provide a set of endpoints for geospatial processing, including raster segmentation, classification, and layer management.
+Backend API for the [nickyspatial](https://github.com/kshitijrajsharma/nickyspatial) project, a remote sensing analysis tool. This API leverages FastAPI to provide a set of endpoints for geospatial processing, including raster segmentation, classification, and layer management.
 
 ## Getting Started
 

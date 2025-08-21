@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import JSONResponse
 
-from app.models import ClassificationRules, ClassificationResponse
+from app.models.Classification import ClassificationResponse, ClassificationRules
 from app.services.session_manager import session_manager
 from app.services.nickyspatial_service import NickySpatialService
 

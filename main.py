@@ -3,7 +3,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
-from app.routers import layers, segmentation, classification, plots, sessions
+from app.routers import layers, segmentation, classification, plots, sessions, features
 from app.utils.cleanup import startup_cleanup, shutdown_cleanup
 
 # --- Startup and Shutdown Events ---
@@ -36,6 +36,7 @@ app.include_router(classification.router, prefix="/v1", tags=["classification"])
 app.include_router(plots.router, prefix="/v1", tags=["files"])
 app.include_router(sessions.router, prefix="/v1", tags=["sessions"])
 app.include_router(layers.router, prefix="/v1", tags=["layers"])
+app.include_router(features.router, prefix="/v1", tags=["features"])
 
 @app.get("/")
 async def root():

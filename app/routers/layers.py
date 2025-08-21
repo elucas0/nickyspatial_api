@@ -3,7 +3,7 @@
 from fastapi import APIRouter, HTTPException, Depends
 from fastapi.responses import JSONResponse
 
-from app.models import LayerInfoResponse, LayerListResponse
+from app.models.Layers import LayerInfoResponse, LayerListResponse
 from app.services.session_manager import session_manager
 from app.services.nickyspatial_service import NickySpatialService
 

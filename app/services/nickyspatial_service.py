@@ -18,7 +18,8 @@ from nickyspatial import (
 )
 
 from app.config import settings
-from app.models import SlicParameters, ClassificationRules
+from app.models.Classification import ClassificationRules
+from app.models.Segmentation import SlicParameters
 
 class NickySpatialService:
     """Service class for handling NickySpatial operations."""
@@ -64,7 +65,7 @@ class NickySpatialService:
             geojson_data = json.load(f)
         
         # Save plot
-        plot_filename = f"{session_id}_segmentation.png"
+        plot_filename = f"{session_id}_{segmentation_name}_segmentation.png"
         plot_path = settings.TEMP_OUTPUT_DIR / plot_filename
         fig = plot_layer(segmentation_layer, image_data, rgb_bands=(3, 2, 1), show_boundaries=True)
         fig.savefig(plot_path)
@@ -129,3 +130,45 @@ class NickySpatialService:
         )
         
         return geojson_data, area_stats, plot_filename, raster_filename
+    
+    @staticmethod
+    def calculate_ndvi(
+        session_id: str,
+        layer: Any,
+        nir_column: str,
+        red_column: str,
+        ndvi_output: str = "NDVI"
+    ) -> str | None:
+        """Calculates NDVI and attaches it to the layer."""
+        try :
+            layer.attach_function(attach_ndvi, name="ndvi_stats", nir_column=nir_column, red_column=red_column, output_column=ndvi_output)
+            # Save plot
+            plot_filename = f"{session_id}_{ndvi_output}.png"
+            plot_path = settings.TEMP_OUTPUT_DIR / plot_filename
+            fig = plot_layer(layer, attribute=ndvi_output, title=f"{ndvi_output} Values", cmap="RdYlGn")
+            fig.savefig(plot_path)
+
+            return plot_filename
+        except Exception as e:
+            print(f"Error calculating NDVI: {e}")
+
+
+    @staticmethod
+    def calculate_spectral_indices(sessionId: str, layer: Any, band_mappings) -> str | None:
+        """Calculates spectral indices and attaches them to the layer."""
+        try:
+            layer.attach_function(attach_spectral_indices, name="spectral_indices", bands=band_mappings)
+            return ""
+        except Exception as e:
+            print(f"Error calculating spectral indices: {e}")
+            return ""
+
+    @staticmethod
+    def calculate_shape_metrics(sessionId: str, layer: Any) -> str | None:
+        """Calculates shape metrics and attaches them to the layer."""
+        try:
+            layer.attach_function(attach_shape_metrics, name="shape_metrics")
+            return ""
+        except Exception as e:
+            print(f"Error calculating shape metrics: {e}")
+            return ""
