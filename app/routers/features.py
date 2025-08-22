@@ -39,7 +39,7 @@ async def calculate_features(
         if request_body.calculate_shape_metrics:
            plotUrl = NickySpatialService.calculate_shape_metrics(selected_layer, session_id)
 
-        return FeatureCalculationResponse(message="Features calculated successfully!", plot_url=plotUrl)
+        return FeatureCalculationResponse(message="Features calculated successfully!", plot_url=f"/plots/{plotUrl}")
 
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))

@@ -8,6 +8,26 @@ These instructions will get a copy of the project up and running on your local m
 
 ### Installation
 
+Install uv
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+Sync dependencies
+
+```bash
+uv sync
+```
+
+Start the API
+
+```bash
+uv run fastapi dev
+```
+
+Or using Docker
+
 Build the Docker image:
 
 ```bash
